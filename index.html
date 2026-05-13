@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AYUC Moçambique | Registo de Membros · Dark/Light Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* LIGHT theme (default) */
+    :root {
+      --bg: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-soft: #FAFAF8;
+      --text-primary: #111111;
+      --text-secondary: #5E5B52;
+      --border-light: #E8E5DE;
+      --border-focus: #C9A03D;
+      --accent-green: #1C6E3C;
+      --accent-gold: #C9A03D;
+      --accent-red: #B13E3E;
+      --btn-bg: #1A1A1A;
+      --btn-hover: #2C2C2C;
+      --btn-text: #FFFFFF;
+      --shadow-md: 0 20px 40px -14px rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+      --transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      --icon-bg: #EEEDE8;
+      --toast-bg: #1E1E1E;
+      --spinner-border: rgba(0,0,0,0.1);
+      --spinner-top: #1A1A1A;
+    }
+
+    /* DARK theme */
+    body.dark {
+      --bg: #121212;
+      --surface: #1E1E1E;
+      --surface-soft: #2A2A2A;
+      --text-primary: #EDEDED;
+      --text-secondary: #A8A6A0;
+      --border-light: #33312C;
+      --border-focus: #D4AF4A;
+      --accent-green: #2D8F55;
+      --accent-gold: #D4AF4A;
+      --accent-red: #CA5C5C;
+      --btn-bg: #E8E5DE;
+      --btn-hover: #F5F4F0;
+      --btn-text: #1A1A1A;
+      --shadow-md: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+      --icon-bg: #33312C;
+      --toast-bg: #2C2C2C;
+      --spinner-border: rgba(255,255,255,0.2);
+      --spinner-top: #E8E5DE;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.2s ease;
+    }
+
+    .form-container {
+      max-width: 720px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    /* animated brand strip */
+    .brand-strip {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-green) 0%, var(--accent-gold) 50%, var(--accent-red) 100%);
+      background-size: 200% 100%;
+      animation: gentleShimmer 4s infinite linear;
+    }
+
+    @keyframes gentleShimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* header + theme toggle */
+    .form-header {
+      padding: 1.8rem 2rem 0.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      flex: 1;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .logo-letter {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: color 0.2s;
+    }
+    .logo-letter:nth-child(1) { color: var(--accent-green); }
+    .logo-letter:nth-child(2) { color: var(--accent-red); }
+    .logo-letter:nth-child(3) { color: var(--accent-gold); }
+    .logo-letter:nth-child(4) { color: var(--text-primary); }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      margin-left: 6px;
+    }
+
+    .title-block h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .title-block .highlight {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .title-block p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+      border-left: 2px solid var(--accent-gold);
+      padding-left: 0.8rem;
+    }
+
+    /* theme toggle switch */
+    .theme-toggle {
+      background: var(--surface-soft);
+      border-radius: 60px;
+      width: 52px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle span {
+      font-size: 13px;
+      z-index: 2;
+      transition: opacity 0.2s;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      left: 3px;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    body.dark .toggle-slider {
+      transform: translateX(24px);
+      background: var(--accent-green);
+    }
+
+    /* form body */
+    .form-body {
+      padding: 1.5rem 2rem 2rem 2rem;
+    }
+
+    .form-section {
+      margin-bottom: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-num {
+      width: 26px;
+      height: 26px;
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .section-header h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.45rem;
+      color: var(--text-secondary);
+    }
+
+    .required-star {
+      color: var(--accent-red);
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+      outline: none;
+      color: var(--text-primary);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(28, 110, 60, 0.15);
+    }
+
+    body.dark .input-field:focus {
+      box-shadow: 0 0 0 3px rgba(45, 143, 85, 0.25);
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* upload */
+    .upload-modern {
+      border: 1.5px dashed var(--border-light);
+      border-radius: 20px;
+      background: var(--surface-soft);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .upload-modern:hover {
+      border-color: var(--accent-green);
+      background: var(--surface);
+    }
+
+    .upload-area-content {
+      padding: 1.2rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .upload-icon-mini {
+      background: var(--icon-bg);
+      width: 46px;
+      height: 46px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-green);
+      transition: 0.2s;
+    }
+
+    .upload-modern:hover .upload-icon-mini {
+      background: var(--accent-green);
+      color: white;
+    }
+
+    .upload-texts {
+      flex: 1;
+    }
+
+    .upload-texts strong {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .upload-hint {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .file-name-display {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent-green);
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* submit area */
+    .submit-wrapper {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 1.8rem;
+    }
+
+    /* Botão que agora acompanha o tema corretamente */
+    .btn-submit {
+      width: 100%;
+      background: var(--btn-bg);
+      border: none;
+      padding: 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: var(--btn-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--btn-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    body.dark .btn-submit:hover:not(:disabled) {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: default;
+      transform: none;
+    }
+
+    /* loading spinner - agora também segue o tema */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--spinner-border);
+      border-top: 2px solid var(--spinner-top);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .legal-note {
+      font-size: 0.7rem;
+      text-align: center;
+      color: var(--text-secondary);
+      margin-top: 1.2rem;
+    }
+
+    /* success screen with nice animation */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .success-animation {
+      animation: floatUp 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .success-icon {
+      background: var(--accent-green);
+      width: 70px;
+      height: 70px;
+      border-radius: 70px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 20px -10px rgba(28,110,60,0.4);
+      animation: pulseCheck 0.5s ease 0.2s both;
+    }
+
+    @keyframes pulseCheck {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-screen h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .success-screen p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    /* toast */
+    .toast-message {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--toast-bg);
+      color: #F0EDE3;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      animation: slideUpFade 0.25s ease;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    .error-shake {
+      animation: shakeInput 0.3s ease;
+      border-color: var(--accent-red) !important;
+      background: rgba(177, 62, 62, 0.05) !important;
+    }
+
+    @keyframes shakeInput {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    @media (max-width: 560px) {
+      .form-body { padding: 1rem 1.2rem 1.8rem; }
+      .form-header { padding: 1.2rem 1.2rem 0rem; }
+      .two-columns { grid-template-columns: 1fr; }
+      .title-block h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="form-container">
+  <div class="brand-strip"></div>
+
+  <div class="form-header">
+    <div class="logo-area">
+      <div class="logo-mark">
+        <span class="logo-letter">A</span>
+        <span class="logo-letter">Y</span>
+        <span class="logo-letter">U</span>
+        <span class="logo-letter">C</span>
+        <span class="logo-sub">MOZ</span>
+      </div>
+      <div class="title-block">
+        <h1>Registo de <span class="highlight">Membros</span></h1>
+        <p>Junte-se à comissão da juventude africana e faça parte da mudança em Moçambique.</p>
+      </div>
+    </div>
+    <div class="theme-toggle" id="themeToggle">
+      <span>☀️</span>
+      <span>🌙</span>
+      <div class="toggle-slider"></div>
+    </div>
+  </div>
+
+  <div id="mainFormArea">
+    <div class="form-body" id="liveForm">
+      <!-- SECTION 1 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-num">01</div>
+          <h3>Dados pessoais</h3>
+        </div>
+        <div class="two-columns">
+          <div class="input-group">
+            <div class="input-label">Nome completo <span class="required-star">*</span></div>
+            <input type="text" class="input-field" id="nome" placeholder="Ex: Amélia Zitha" autocomplete="name">
+          </div>
+          <div class="input-group">
+            <div class="input-label">Contacto <span class="required-star">*</span></div>
+            <input type="tel" class="input-field" id="contacto" placeholder="+258 84 000 0000" autocomplete="tel">
+          </div>
+        </div>
+        <div class="input-group">
+          <div class="input-label">E-mail <span class="required-star">*</span></div>
+          <input type="email" class="input-field" id="email" placeholder="amelia@exemplo.com" autocomplete="email">
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-num">02</div>
+          <h3>Documentação</h3>
+        </div>
+        <div class="two-columns">
+          <div class="input-group">
+            <div class="input-label">Nº de BI <span class="required-star">*</span></div>
+            <input type="text" class="input-field" id="bi" placeholder="123456789AB">
+          </div>
+          <div class="input-group">
+            <div class="input-label">NUIT <span class="required-star">*</span></div>
+            <input type="text" class="input-field" id="nuit" placeholder="123456789">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: CV -->
+      <div class="form-section">
+        <div class="section-header">
+          <div class="section-num">03</div>
+          <h3>Currículo (CV)</h3>
+        </div>
+        <div class="upload-modern" id="uploadZone">
+          <div class="upload-area-content">
+            <div class="upload-icon-mini">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3v12m0 0-3-3m3 3 3-3M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="upload-texts">
+              <strong>Carregar CV</strong>
+              <div class="upload-hint">PDF, DOC ou DOCX · até 5 MB</div>
+              <div id="cvFileName" class="file-name-display"></div>
+            </div>
+          </div>
+          <input type="file" id="cvInput" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+
+      <div class="submit-wrapper">
+        <button class="btn-submit" id="submitBtn">
+          <span>→</span> Enviar candidatura
+        </button>
+        <div class="legal-note">
+          Campos com <span style="color: var(--accent-red);">*</span> são obrigatórios. Dados protegidos.
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2>Registo concluído</h2>
+      <p>A sua candidatura foi recebida com sucesso. A equipa da AYUC Moçambique analisará e entrará em contacto em breve.</p>
+    </div>
+  </div>
+  <div class="brand-strip" style="opacity: 0.3;"></div>
+</div>
+
+<script>
+  // DOM elements
+  const nomeInput = document.getElementById('nome');
+  const contactoInput = document.getElementById('contacto');
+  const emailInput = document.getElementById('email');
+  const biInput = document.getElementById('bi');
+  const nuitInput = document.getElementById('nuit');
+  const cvFileInput = document.getElementById('cvInput');
+  const cvFileNameSpan = document.getElementById('cvFileName');
+  const submitBtn = document.getElementById('submitBtn');
+  const liveFormDiv = document.getElementById('liveForm');
+  const successDiv = document.getElementById('successScreen');
+  const uploadZoneDiv = document.getElementById('uploadZone');
+  const themeToggle = document.getElementById('themeToggle');
+
+  let selectedCV = null;
+
+  // --- DARK MODE LOGIC ---
+  function initTheme() {
+    const stored = localStorage.getItem('ayuc-theme');
+    if (stored === 'dark') {
+      document.body.classList.add('dark');
+    } else if (stored === 'light') {
+      document.body.classList.remove('dark');
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) document.body.classList.add('dark');
+    }
+  }
+  initTheme();
+
+  themeToggle.addEventListener('click', () => {
+    if (document.body.classList.contains('dark')) {
+      document.body.classList.remove('dark');
+      localStorage.setItem('ayuc-theme', 'light');
+    } else {
+      document.body.classList.add('dark');
+      localStorage.setItem('ayuc-theme', 'dark');
+    }
+  });
+
+  // file handling
+  function updateFilePreview() {
+    if (cvFileInput.files.length > 0) {
+      const file = cvFileInput.files[0];
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('O ficheiro excede 5 MB. Escolha um documento menor.', true);
+        cvFileInput.value = '';
+        selectedCV = null;
+        cvFileNameSpan.innerText = '';
+        return;
+      }
+      selectedCV = file;
+      cvFileNameSpan.innerText = `✓ ${file.name}`;
+    } else {
+      selectedCV = null;
+      cvFileNameSpan.innerText = '';
+    }
+  }
+
+  cvFileInput.addEventListener('change', updateFilePreview);
+  uploadZoneDiv.addEventListener('click', (e) => {
+    if (e.target !== cvFileInput) cvFileInput.click();
+  });
+
+  // Toast helper
+  function showToast(message, isError = false) {
+    const existing = document.querySelector('.toast-message');
+    if (existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast-message';
+    toast.innerText = message;
+    if (isError) toast.style.background = 'var(--accent-red)';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  function shakeField(inputElement) {
+    if (!inputElement) return;
+    inputElement.classList.add('error-shake');
+    inputElement.addEventListener('animationend', () => {
+      inputElement.classList.remove('error-shake');
+    }, { once: true });
+    inputElement.focus();
+  }
+
+  function validateForm() {
+    const nome = nomeInput.value.trim();
+    const contacto = contactoInput.value.trim();
+    const email = emailInput.value.trim();
+    const bi = biInput.value.trim();
+    const nuit = nuitInput.value.trim();
+
+    if (!nome) { shakeField(nomeInput); showToast('Preencha o nome completo', true); return false; }
+    if (!contacto) { shakeField(contactoInput); showToast('Número de contacto obrigatório', true); return false; }
+    if (!email) { shakeField(emailInput); showToast('Endereço de e-mail necessário', true); return false; }
+    const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+    if (!emailRegex.test(email)) { shakeField(emailInput); showToast('E-mail inválido (ex: nome@dominio.com)', true); return false; }
+    if (!bi) { shakeField(biInput); showToast('Número de Bilhete de Identidade obrigatório', true); return false; }
+    if (!nuit) { shakeField(nuitInput); showToast('NUIT obrigatório', true); return false; }
+    if (!selectedCV) {
+      showToast('Anexe o seu Curriculum Vitae (PDF/Word)', true);
+      uploadZoneDiv.style.borderColor = 'var(--accent-red)';
+      setTimeout(() => uploadZoneDiv.style.borderColor = '', 800);
+      return false;
+    }
+    return true;
+  }
+
+  // Enhanced submit animation
+  async function submitRegistration() {
+    if (!validateForm()) return;
+
+    const nome = nomeInput.value.trim();
+    const contacto = contactoInput.value.trim();
+    const email = emailInput.value.trim();
+    const bi = biInput.value.trim();
+    const nuit = nuitInput.value.trim();
+
+    const formData = new FormData();
+    formData.append('nome', nome);
+    formData.append('contacto', contacto);
+    formData.append('email', email);
+    formData.append('bi', bi);
+    formData.append('nuit', nuit);
+    formData.append('cv', selectedCV);
+
+    // Animated button state
+    submitBtn.disabled = true;
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<div class="spinner"></div><span> Enviando...</span>';
+
+    try {
+      const response = await fetch('https://formspree.io/f/mwvyzara', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        // smooth disappearing + success with bouncy animation
+        liveFormDiv.style.transition = 'opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+        liveFormDiv.style.opacity = '0';
+        liveFormDiv.style.transform = 'translateY(-12px)';
+        setTimeout(() => {
+          liveFormDiv.style.display = 'none';
+          successDiv.style.display = 'block';
+          successDiv.classList.add('success-animation');
+          const iconDiv = successDiv.querySelector('.success-icon');
+          if(iconDiv) iconDiv.style.animation = 'pulseCheck 0.6s ease forwards';
+        }, 280);
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
+      console.error(err);
+      showToast('Erro ao enviar dados. Verifique a sua ligação e tente novamente.', true);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHTML;
+    }
+  }
+
+  submitBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    submitRegistration();
+  });
+
+  // Enter key shortcuts
+  const inputs = [nomeInput, contactoInput, emailInput, biInput, nuitInput];
+  inputs.forEach(inp => {
+    inp.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitRegistration();
+      }
+    });
+  });
+
+  // drag & drop for cv
+  ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => {
+    uploadZoneDiv.addEventListener(ev, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  });
+  ['dragenter', 'dragover'].forEach(ev => {
+    uploadZoneDiv.addEventListener(ev, () => {
+      uploadZoneDiv.style.borderColor = 'var(--accent-green)';
+      uploadZoneDiv.style.background = 'var(--surface)';
+    });
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    uploadZoneDiv.addEventListener(ev, () => {
+      uploadZoneDiv.style.borderColor = '';
+      uploadZoneDiv.style.background = '';
+    });
+  });
+  uploadZoneDiv.addEventListener('drop', (e) => {
+    const files = e.dataTransfer.files;
+    if (files.length) {
+      cvFileInput.files = files;
+      const changeEvent = new Event('change', { bubbles: true });
+      cvFileInput.dispatchEvent(changeEvent);
+    }
+    uploadZoneDiv.style.borderColor = '';
+    uploadZoneDiv.style.background = '';
+  });
+</script>
+</body>
+</html>
